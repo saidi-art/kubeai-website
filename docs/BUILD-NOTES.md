@@ -23,7 +23,9 @@
 | Sphere day | "Day 334" on 30 Nov, the same formula as sphere.kubeai.info |
 | Card facts vs product sites | Play "Starting at $65", Assurance "Have your agent validated", Sphere "Join the list": all match |
 
-Not run yet: Lighthouse scores and link checks on the live domain. Run both after the switch (brief section 14).
+Lighthouse 12.2.1 on the local build: Accessibility 100, SEO 100, Best practices 100, Performance 85. Performance is held back by about 400 KB of fonts on a throttled mobile connection. The brief sets no target for it.
+
+Not run yet: Lighthouse and link checks on the live domain. Run both after the switch (brief section 14).
 
 ## Differences from the reference zip
 
