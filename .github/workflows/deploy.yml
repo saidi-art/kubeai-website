@@ -1,14 +1,18 @@
 name: Deploy site to GitHub Pages
 
+# Publishes kubeai.info from the main branch of this repo.
+# One-time setup (repo Settings > Pages): Source = "GitHub Actions", custom domain = kubeai.info.
+# Only the public site files are published (see "Assemble site"), not docs/ or .github/.
+
 on:
   push:
     branches: [main]
+  workflow_dispatch:
 
 permissions:
   contents: read
   pages: write
   id-token: write
-  administration: write
 
 concurrency:
   group: pages
@@ -23,14 +27,20 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+      - name: Guard - removed product name and third-party fonts
+        run: |
+          if grep -rliE 'scroll[r]si' index.html llms.txt sitemap.xml robots.txt assets; then echo "A removed product name appears in the site files (brief v2, section 7)"; exit 1; fi
+          if grep -rl 'fonts.googleapis.com\|fonts.gstatic.com' index.html assets; then echo "Fonts must be self-hosted"; exit 1; fi
+      - name: Assemble site
+        run: |
+          mkdir _site
+          cp -r index.html 404.html robots.txt sitemap.xml llms.txt CNAME .nojekyll assets _site/
       - name: Configure Pages
         uses: actions/configure-pages@v5
-        with:
-          enablement: true
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: .
+          path: _site
       - name: Deploy
         id: deployment
         uses: actions/deploy-pages@v4
