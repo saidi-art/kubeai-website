@@ -4,7 +4,7 @@
 
 - `index.html`: the one page, static HTML and CSS, no framework, no build step. One small script for the Sphere day colour.
 - `assets/logos/`: official kubeAI logo files copied unchanged from `saidi-art/publications-website/assets/logos/`.
-- `assets/fonts/`: Inter, Space Grotesk and Source Serif 4 plus `fonts.css`, copied unchanged from publications. Two product faces were added, both SIL OFL and self-hosted from @fontsource 5.3.0 (latin subset): Caveat 600 for the InkPerfect and Visual Encyclopedia tiles, and IBM Plex Mono 400 for the Agent Assurance tile.
+- `assets/fonts/`: Inter (normal), Space Grotesk and Source Serif 4 (normal and italic) plus `fonts.css`, files copied unchanged from publications. Inter italic was dropped because the hub never uses it (decision D5, 1 Dec 2026). Two product faces were added, both SIL OFL and self-hosted from @fontsource 5.3.0 (latin subset): Caveat 600 for the InkPerfect and Visual Encyclopedia tiles, and IBM Plex Mono 400 for the Agent Assurance tile.
 - `assets/img/`: the two November covers, copied unchanged from publications, and `og-kubeai.png`, the share image. **It needs Yacine's approval before launch.**
 - `llms.txt`, `robots.txt`, `sitemap.xml` (lastmod 2026-12-01), `404.html`.
 - `tools/og-image.html` + `tools/render.js`: the source of the share image. Run `node tools/render.js` to rebuild it (needs Playwright).
@@ -21,7 +21,7 @@
 | The removed product name anywhere in the repo | Not found. The deploy workflow fails the build if it ever comes back. |
 | "KubeAI" with a capital K | Only in the @KubeAI YouTube handle |
 | Sphere day | "Day 334" on 30 Nov, the same formula as sphere.kubeai.info |
-| Card facts vs product sites | Play "Starting at $65", Assurance "Have your agent validated", Sphere "Join the list": all match |
+| Card facts vs product sites | Play "Starting at $65", Assurance "Have your agent validated" (pill: "Validations on request"), Sphere "Join the list": all match. Visual Encyclopedia pill has no season count (decision D2). |
 
 Lighthouse 12.2.1 on the local build: Accessibility 100, SEO 100, Best practices 100, Performance 85. Performance is held back by about 400 KB of fonts on a throttled mobile connection. The brief sets no target for it.
 

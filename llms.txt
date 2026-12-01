@@ -17,5 +17,5 @@ Contact: hello@kubeai.info
 - [12 Play Testers](https://play.kubeai.info): Google Play's 12-tester, 14-day closed test, run with real people on real phones. From $65. Agent instructions: https://play.kubeai.info/agents.md
 - Tongues Search (in development, no public site yet): new AI launches from seven languages, with translated titles and first-seen times.
 - InkPerfect (in development, no public site yet): handwriting that looks like you on your best day. Android first, web to follow.
-- [Agent Assurance](https://assurance.kubeai.info): checks what AI agent cards claim, then humans test it. Validation requests open.
+- [Agent Assurance](https://assurance.kubeai.info): checks what AI agent cards claim, then humans test it. Validations on request.
 - [Visual Encyclopedia](https://www.youtube.com/@KubeAI): a hand-drawn map of future pathways for students, on YouTube.
